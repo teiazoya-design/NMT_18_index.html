@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НМТ Історія України: Українські землі на початку XX ст. (1900–1914)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1d3557 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #f59e0b);
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong { color: var(--accent); }
+    .pill.xp strong { color: var(--accent-2); }
+    .pill.streak strong { color: var(--ok); }
+
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #0b1220;
+      overflow: hidden;
+    }
+
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .q-type {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-points {
+      font-size: 12px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .opt.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .opt.correct {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .opt.wrong {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .key {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .match-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr minmax(170px, 240px);
+      gap: 12px;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    @media (max-width: 640px) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    select.match-select {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+
+    .seq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .seq-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .seq-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .seq-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .seq-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: space-between;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #061224;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #1f1300;
+    }
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .feedback {
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .feedback.ok { border-color: rgba(34, 197, 94, 0.6); }
+    .feedback.bad { border-color: rgba(239, 68, 68, 0.6); }
+    .feedback h3 { margin: 0 0 6px; font-size: 16px; }
+    .feedback p { margin: 0; color: #cbd5e1; font-size: 14px; }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .mini-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .mini-card strong { display: block; color: var(--accent); margin-bottom: 4px; }
+
+    .result-score {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin: 6px 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .review-item {
+      background: var(--card-2);
+      border-left: 4px solid var(--ok);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .review-item.bad { border-left-color: var(--bad); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge-logo">НМТ</div>
+        <div>
+          <h1>Історія України • 1900–1914 рр.</h1>
+          <p>Українські землі на початку XX століття • 20 завдань</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill">Бали НМТ: <strong id="scoreVal">0</strong></div>
+        <div class="pill xp">XP: <strong id="xpVal">0</strong></div>
+        <div class="pill streak">Серія: <strong id="streakVal">0</strong></div>
+        <div class="pill">Час: <strong id="timerVal">00:00</strong></div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressLabel">Готові до старту</span>
+        <span id="rankLabel">Рівень: Новобранець історії</span>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+    </div>
+
+    <div class="card" id="app"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Яка подія відбулася в Харкові в лютому 1900 року й стала важливим етапом розвитку українського політичного життя?',
+        options: [
+          'Створення Революційної української партії (РУП)',
+          'Заснування Товариства українських поступовців (ТУП)',
+          'Видання першої газети українською мовою в Наддніпрянщині',
+          'Відкриття першого українського університету'
+        ],
+        correct: 0,
+        explanation: 'У лютому 1900 р. в Харкові студенти-громадівці (зокрема Д. Антонович, М. Русов) заснували РУП — першу українську політичну партію в Наддніпрянщині.'
+      },
+      {
+        id: 2,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Який програмний документ написав Микола Міхновський для РУП у 1900 році?',
+        options: [
+          '«Самостійна Україна»',
+          '«Відповідь на відозву»',
+          '«Національне питання в Росії»',
+          '«Маніфест до українського народу»'
+        ],
+        correct: 0,
+        explanation: 'Брошура «Самостійна Україна» (1900) проголошувала гасло «Одна, єдина, нероздільна, вільна, самостійна Україна від Карпат аж по Кавказ».'
+      },
+      {
+        id: 3,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Що було головним наслідком Маніфесту 17 жовтня 1905 року для українських земель у складі Російської імперії?',
+        options: [
+          'Запровадження української мови як державної в губерніях',
+          'Ліквідація поміщицького землеволодіння',
+          'Легалізація політичних партій, преси та «Просвіт»',
+          'Створення автономного сейму в Києві'
+        ],
+        correct: 2,
+        explanation: 'Революція 1905–1907 рр. і Маніфест 17 жовтня 1905 р. дозволили створювати легальні партії, товариства «Просвіта» та видавати україномовну пресу.'
+      },
+      {
+        id: 4,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Який діяч очолював українську парламентську громаду в I та II Державній думі Російської імперії?',
+        options: [
+          'Ілля Шраг',
+          'Дмитро Донцов',
+          'В’ячеслав Липинський',
+          'Володимир Антонович'
+        ],
+        correct: 0,
+        explanation: 'Чернігівський адвокат і громадський діяч Ілля Шраг був одним із лідерів українського парламентаризму в Державній думі.'
+      },
+      {
+        id: 5,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Якою була головна мета столипінської аграрної реформи (з 1906 р.)?',
+        options: [
+          'Передати всі поміщицькі землі селянським громадам',
+          'Зруйнувати селянську общину та створити прошарок заможних власників (хутори, відруби)',
+          'Заборонити переселення селян до Сибіру',
+          'Націоналізувати цукрову промисловість'
+        ],
+        correct: 1,
+        explanation: 'Реформа Петра Столипіна мала на меті формування індивідуальної селянської власності (хуторів і відрубів) та частково розв’язати аграрне перенаселення через переселення.'
+      },
+      {
+        id: 6,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Яке позапартійне об’єднання українських лібералів виникло в Києві 1908 року для координації національного руху?',
+        options: [
+          'Товариство українських поступовців (ТУП)',
+          'Братство тарасівців',
+          'Українська народна партія (УНП)',
+          'Союз визволення України (СВУ)'
+        ],
+        correct: 0,
+        explanation: 'ТУП (1908) об’єднало представників різних течій (зокрема М. Грушевського, Є. Чикаленка, С. Єфремова) для захисту українських інтересів у період реакції.'
+      },
+      {
+        id: 7,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Яка галузь промисловості була провідною на Правобережній Україні на початку XX століття?',
+        options: [
+          'Вугільна та металургійна',
+          'Цукрова та харчова',
+          'Суднобудівна',
+          'Нафтопереробна'
+        ],
+        correct: 1,
+        explanation: 'Південь (Донбас, Придніпров’я) спеціалізувався на вугіллі, металургії та машинобудуванні, тоді як Правобережжя — на цукровій і переробній промисловості.'
+      },
+      {
+        id: 8,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Яке явище стало характерною рисою соціально-економічного життя західноукраїнських земель у 1900–1914 рр.? ',
+        options: [
+          'Масова трудова еміграція до Північної та Південної Америки',
+          'Повна індустріалізація Галичини',
+          'Скасування конституції Австро-Угорщини',
+          'Перехід усіх шкіл на українську мову навчання'
+        ],
+        correct: 0,
+        explanation: 'Через аграрне перенаселення та слабкий розвиток промисловості сотні тисяч селян Галичини і Буковини емігрували до США, Канади, Бразилії та Аргентини.'
+      },
+      {
+        id: 9,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Хто очолював Українську греко-католицьку церкву в Галичині на початку XX ст. і підтримував розвиток освіти та кооперації?',
+        options: [
+          'Митрополит Андрей Шептицький',
+          'Митрополит Йосиф Сліпий',
+          'Кардинал Михайло Левицький',
+          'Єпископ Григорій Хомишин'
+        ],
+        correct: 0,
+        explanation: 'Митрополит Андрей Шептицький (з 1901 р.) був меценатом, засновником Національного музею у Львові та активним поборником суспільного поступу.'
+      },
+      {
+        id: 10,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Яку реформу виборчого права в Галичині було ухвалено на початку 1914 року?',
+        options: [
+          'Запровадження загального рівного виборчого права для жінок',
+          'Збільшення українського представництва у Галицькому сеймі',
+          'Приєднання Буковини до Угорського королівства',
+          'Ліквідація курії великих землевласників'
+        ],
+        correct: 1,
+        explanation: 'Виборча реформа 1914 р. розширила представництво українців у сеймі (до близько 27% мандатів) та стала компромісом між українцями і поляками.'
+      },
+      {
+        id: 11,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Яка організація була створена у Львові в 1913 році як військово-спортивне товариство для підготовки українських кадрів?',
+        options: [
+          '«Січові Стрільці II»',
+          '«Пласт»',
+          '«Просвіта»',
+          '«Руська трійця»'
+        ],
+        correct: 0,
+        explanation: 'У 1913 р. у Львові засновано товариство «Січові Стрільці II» (на базі якого в серпні 1914 р. сформували Легіон УСС).'
+      },
+      {
+        id: 12,
+        type: 'single',
+        label: 'Вибір однієї правильної відповіді',
+        points: 1,
+        question: 'Який український історик очолював НТШ у Львові та видав монументальну «Історію України-Руси»?',
+        options: [
+          'Михайло Грушевський',
+          'Дмитро Багалій',
+          'Микола Костомаров',
+          'Олександр Лазаревський'
+        ],
+        correct: 0,
+        explanation: 'Михайло Грушевський перетворив Наукове товариство імені Шевченка на фактичну Академію наук і заклав основи модерної української історіографії.'
+      },
+      {
+        id: 13,
+        type: 'match',
+        label: 'Встановлення відповідності',
+        points: 4,
+        question: 'Установіть відповідність між постаттю та її діяльністю на початку XX століття:',
+        premises: [
+          'Микола Міхновський',
+          'Іван Франко',
+          'Євген Чикаленко',
+          'Микола Лисенко'
+        ],
+        choices: [
+          'Меценат і видавець газети «Рада»',
+          'Автор брошури «Самостійна Україна»',
+          'Композитор, засновник Музично-драматичної школи в Києві',
+          'Письменник, автор «Мойсея», номінант на Нобелівську премію',
+          'Керівник уряду УНР у 1918 р.'
+        ],
+        correctMap: [1, 3, 0, 2],
+        explanation: 'М. Міхновський — «Самостійна Україна»; І. Франко — «Мойсей» (1905); Є. Чикаленко — меценат і видавець «Ради»; М. Лисенко — засновник школи в Києві (1904).'
+      },
+      {
+        id: 14,
+        type: 'match',
+        label: 'Встановлення відповідності',
+        points: 4,
+        question: 'Установіть відповідність між подією/явищем та роком:',
+        premises: [
+          'Заснування РУП',
+          'Маніфест 17 жовтня',
+          'Створення ТУП',
+          'Початок Першої світової війни'
+        ],
+        choices: [
+          '1900 р.',
+          '1905 р.',
+          '1908 р.',
+          '1914 р.',
+          '1917 р.'
+        ],
+        correctMap: [0, 1, 2, 3],
+        explanation: '1900 — РУП; 1905 — Маніфест 17 жовтня та революція; 1908 — ТУП; 1914 — початок Першої світової війни.'
+      },
+      {
+        id: 15,
+        type: 'match',
+        label: 'Встановлення відповідності',
+        points: 4,
+        question: 'Установіть відповідність між регіоном українських земель та його особливістю (1900–1914 рр.):',
+        premises: [
+          'Донбас і Придніпров’я',
+          'Східна Галичина',
+          'Буковина',
+          'Закарпаття'
+        ],
+        choices: [
+          'У складі Угорського королівства, сильна мадяризація',
+          'Коронний край Австрії, діяльність «Руської бесіди» та М. Івасюка',
+          'Центр вугільної, металургійної та машинобудівної промисловості',
+          'Центр НТШ та кооперативного руху в межах Австро-Угорщини',
+          'Головний центр цукроваріння та суднобудування'
+        ],
+        correctMap: [2, 3, 1, 0],
+        explanation: 'Донбас/Придніпров’я — важка індустрія; Галичина — НТШ і кооперація; Буковина — коронний край з активним культурним життям; Закарпаття — під владою Угорщини.'
+      },
+      {
+        id: 16,
+        type: 'sequence',
+        label: 'Хронологічна послідовність',
+        points: 3,
+        question: 'Розташуйте події в хронологічній послідовності (від найранішої до найпізнішої):',
+        items: [
+          { id: 'a', text: 'Початок реформ П. Столипіна' },
+          { id: 'b', text: 'Вихід першого номера газети «Рада» в Києві' },
+          { id: 'c', text: 'Утворення РУП у Харкові' },
+          { id: 'd', text: 'Виборча реформа в Галичині' }
+        ],
+        correctOrder: ['c', 'a', 'b', 'd'],
+        explanation: 'РУП (1900) → реформи Столипіна (1906) → газета «Рада» (1906, грудень; часто співвідносять із добою після 1905 р. — тут 1906 після земельних указів) → виборча реформа в Галичині (1914).'
+      },
+      {
+        id: 17,
+        type: 'sequence',
+        label: 'Хронологічна послідовність',
+        points: 3,
+        question: 'Установіть хронологічну послідовність подій на українських землях:',
+        items: [
+          { id: 'a', text: 'Створення Головної Української Ради у Львові' },
+          { id: 'b', text: 'Повстання на броненосці «Потьомкін»' },
+          { id: 'c', text: 'Заснування Товариства українських поступовців (ТУП)' },
+          { id: 'd', text: 'Початок Першої світової війни' }
+        ],
+        correctOrder: ['b', 'c', 'a', 'd'],
+        explanation: 'Броненосець «Потьомкін» (червень 1905) → ТУП (1908) → Головна Українська Рада (1 серпня 1914) — уточнимо: початок війни 28 липня / 1 серпня 1914 р., тому в НМТ-логіці події 1905 → 1908 → літо 1914.'
+      },
+      {
+        id: 18,
+        type: 'multi3',
+        label: 'Вибір трьох правильних відповідей із семи',
+        points: 3,
+        question: 'Які з названих чинників характеризують економічний розвиток Наддніпрянської України на початку XX століття? (Оберіть 3 відповіді)',
+        options: [
+          'Концентрація виробництва та значна частка іноземного капіталу',
+          'Формування великих промислових центрів (Катеринослав, Харків, Юзівка)',
+          'Переважання дрібного ремісничого виробництва над фабричним',
+          'Розвиток залізничної мережі та експорту зерна через порти Чорного моря',
+          'Повна ліквідація поміщицького землеволодіння до 1910 р.',
+          'Перетворення краю на самостійну митну зону',
+          'Заборона діяльності акціонерних товариств'
+        ],
+        correctSet: [0, 1, 3],
+        explanation: 'Для Наддніпрянщини початку XX ст. характерні монополізація/концентрація, іноземний капітал, зростання індустріальних міст і зерновий експорт.'
+      },
+      {
+        id: 19,
+        type: 'multi3',
+        label: 'Вибір трьох правильних відповідей із семи',
+        points: 3,
+        question: 'Які українські політичні партії діяли в Наддніпрянській Україні в 1900–1914 рр.? (Оберіть 3 відповіді)',
+        options: [
+          'Українська соціал-демократична робітнича партія (УСДРП)',
+          'Українська народна партія (УНП)',
+          'Українська радикально-демократична партія (УРДП)',
+          'Головна Українська Рада (ГУР)',
+          'Українська національно-демократична партія (УНДП)',
+          'Загальноукраїнська рада',
+          'Карпатська Січ'
+        ],
+        correctSet: [0, 1, 2],
+        explanation: 'У Наддніпрянщині діяли УСДРП, УНП, УРДП (також УДП). УНДП і ГУР виникли в Галичині, а Карпатська Січ — у 1938–1939 рр.'
+      },
+      {
+        id: 20,
+        type: 'multi3',
+        label: 'Вибір трьох правильних відповідей із семи',
+        points: 3,
+        question: 'Які твердження характеризують культурно-освітнє життя українців у 1900–1914 рр.? (Оберіть 3 відповіді)',
+        options: [
+          'Поширення мережі товариств «Просвіта» в обох імперіях після 1905 р.',
+          'Діяльність Музично-драматичної школи Миколи Лисенка в Києві',
+          'Видання першого щоденного україномовного часопису «Рада»',
+          'Відкриття державного університету з українською мовою викладання в Києві',
+          'Повна свобода українського книгодрукування в Російській імперії після 1908 р.',
+          'Закриття Наукового товариства імені Шевченка у Львові',
+          'Запровадження обов’язкової середньої освіти для всіх селян'
+        ],
+        correctSet: [0, 1, 2],
+        explanation: 'У 1900–1914 рр. розвивалися «Просвіти», школа М. Лисенка та газета «Рада». Університетського питання в Росії так і не вирішили, а в 1908–1914 рр. тиск царату знову посилився.'
+      }
+    ];
+
+    const state = {
+      started: false,
+      index: 0,
+      score: 0,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      seconds: 0,
+      timerId: null,
+      answered: false,
+      answers: {},
+      seqOrders: {},
+      matchSelections: {}
+    };
+
+    const app = document.getElementById('app');
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function rankByXp(xp) {
+      if (xp >= 420) return 'Магістр історії НМТ';
+      if (xp >= 280) return 'Дослідник епохи';
+      if (xp >= 140) return 'Знавець джерел';
+      return 'Новобранець історії';
+    }
+
+    function updateHud() {
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('xpVal').textContent = state.xp;
+      document.getElementById('streakVal').textContent = state.streak;
+      document.getElementById('timerVal').textContent = formatTime(state.seconds);
+      document.getElementById('rankLabel').textContent = `Рівень: ${rankByXp(state.xp)}`;
+
+      if (!state.started) {
+        document.getElementById('progressLabel').textContent = 'Готові до старту';
+        document.getElementById('progressBar').style.width = '0%';
+      } else {
+        const current = Math.min(state.index + 1, QUESTIONS.length);
+        document.getElementById('progressLabel').textContent = `Питання ${current} з ${QUESTIONS.length}`;
+        document.getElementById('progressBar').style.width = `${(current / QUESTIONS.length) * 100}%`;
+      }
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        state.seconds += 1;
+        document.getElementById('timerVal').textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    function initQuestionState(q) {
+      if (q.type === 'sequence' && !state.seqOrders[q.id]) {
+        const arr = q.items.map(x => x.id);
+        // Перемішуємо так, щоб одразу не збігалося з правильною відповіддю
+        arr.sort(() => Math.random() - 0.5);
+        if (arr.join(',') === q.correctOrder.join(',')) arr.reverse();
+        state.seqOrders[q.id] = arr;
+      }
+      if (q.type === 'match' && !state.matchSelections[q.id]) {
+        state.matchSelections[q.id] = Array(q.premises.length).fill('');
+      }
+    }
+
+    function renderIntro() {
+      updateHud();
+      const maxPts = QUESTIONS.reduce((sum, q) => sum + q.points, 0);
+      app.innerHTML = `
+        <div class="q-header">
+          <span class="q-type">Тренувальний симулятор НМТ</span>
+          <span class="q-points">Максимум: ${maxPts} балів</span>
+        </div>
+        <h2 class="q-text">Українські землі на початку XX століття (1900–1914 рр.)</h2>
+        <p style="color:#cbd5e1; margin:0 0 12px;">
+          Перевірте готовність до НМТ з історії України: 20 завдань різних форматів, миттєвий зворотний зв’язок, серії правильних відповідей (streak), XP та підсумкова аналітика.
+        </p>
+        <div class="intro-grid">
+          <div class="mini-card"><strong>12 завдань</strong>Вибір однієї відповіді (по 1 балу)</div>
+          <div class="mini-card"><strong>3 завдання</strong>Встановлення відповідності (до 4 балів)</div>
+          <div class="mini-card"><strong>2 завдання</strong>Хронологічна послідовність (до 3 балів)</div>
+          <div class="mini-card"><strong>3 завдання</strong>3 правильні із 7 (до 3 балів)</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-gold" id="startBtn">Розпочати гру</button>
+        </div>
+      `;
+      document.getElementById('startBtn').addEventListener('click', () => {
+        state.started = true;
+        state.index = 0;
+        state.score = 0;
+        state.xp = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.seconds = 0;
+        state.answers = {};
+        state.seqOrders = {};
+        state.matchSelections = {};
+        startTimer();
+        renderQuestion();
+      });
+    }
+
+    function renderQuestion() {
+      updateHud();
+      const q = QUESTIONS[state.index];
+      initQuestionState(q);
+      state.answered = Boolean(state.answers[q.id]);
+      const saved = state.answers[q.id];
+
+      let bodyHtml = '';
+
+      if (q.type === 'single') {
+        const letters = ['А', 'Б', 'В', 'Г'];
+        bodyHtml = `<div class="options">` + q.options.map((opt, idx) => {
+          let cls = 'opt';
+          if (saved) {
+            if (idx === q.correct) cls += ' correct';
+            else if (idx === saved.selected && idx !== q.correct) cls += ' wrong';
+          }
+          return `
+            <button class="${cls}" data-idx="${idx}" ${saved ? 'disabled' : ''}>
+              <span class="key">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      } else if (q.type === 'multi3') {
+        const letters = ['1', '2', '3', '4', '5', '6', '7'];
+        const chosen = saved ? saved.selected : (state.matchSelections[q.id] || []);
+        bodyHtml = `<div class="options">` + q.options.map((opt, idx) => {
+          let cls = 'opt';
+          if (saved) {
+            if (q.correctSet.includes(idx)) cls += ' correct';
+            else if (chosen.includes(idx)) cls += ' wrong';
+          } else if (chosen.includes(idx)) {
+            cls += ' selected';
+          }
+          return `
+            <button class="${cls}" data-idx="${idx}" ${saved ? 'disabled' : ''}>
+              <span class="key">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      } else if (q.type === 'match') {
+        const keys = ['А', 'Б', 'В', 'Г'];
+        const sel = saved ? saved.selected : state.matchSelections[q.id];
+        bodyHtml = `<div class="match-grid">` + q.premises.map((prem, i) => `
+          <div class="match-row">
+            <div><span class="key" style="display:inline-grid;margin-right:8px;">${keys[i]}</span><strong>${prem}</strong></div>
+            <select class="match-select" data-row="${i}" ${saved ? 'disabled' : ''}>
+              <option value="">Оберіть варіант...</option>
+              ${q.choices.map((c, ci) => `<option value="${ci}" ${String(sel[i]) === String(ci) ? 'selected' : ''}>${ci + 1}. ${c}</option>`).join('')}
+            </select>
+          </div>
+        `).join('') + `</div>`;
+      } else if (q.type === 'sequence') {
+        const order = saved ? saved.selected : state.seqOrders[q.id];
+        bodyHtml = `<div class="seq-list">` + order.map((id, pos) => {
+          const item = q.items.find(x => x.id === id);
+          return `
+            <div class="seq-item">
+              <div class="seq-left">
+                <span class="seq-num">${pos + 1}</span>
+                <span>${item.text}</span>
+              </div>
+              <div class="seq-btns">
+                <button class="icon-btn" data-dir="-1" data-pos="${pos}" ${saved || pos === 0 ? 'disabled' : ''}>↑</button>
+                <button class="icon-btn" data-dir="1" data-pos="${pos}" ${saved || pos === order.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
+
+      const feedbackHtml = saved ? `
+        <div class="feedback ${saved.earned === q.points ? 'ok' : 'bad'}">
+          <h3>${saved.earned === q.points ? 'Точне влучання!' : `Отримано ${saved.earned} з ${q.points} балів`}</h3>
+          <p>${q.explanation}</p>
+        </div>
+      ` : '';
+
+      app.innerHTML = `
+        <div class="q-header">
+          <span class="q-type">${q.label}</span>
+          <span class="q-points">До ${q.points} балів</span>
+        </div>
+        <h2 class="q-text">${q.id}. ${q.question}</h2>
+        ${bodyHtml}
+        ${feedbackHtml}
+        <div class="actions">
+          <button class="btn btn-ghost" id="prevBtn" ${state.index === 0 ? 'disabled' : ''}>← Назад</button>
+          <div style="display:flex;gap:10px;">
+            ${!saved ? `<button class="btn btn-primary" id="checkBtn">Перевірити</button>` : ''}
+            ${state.index < QUESTIONS.length - 1
+              ? `<button class="btn btn-gold" id="nextBtn">Далі →</button>`
+              : `<button class="btn btn-gold" id="finishBtn">Завершити тест</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      if (!saved) {
+        if (q.type === 'single') {
+          app.querySelectorAll('.opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.idx);
+              const isOk = idx === q.correct;
+              const earned = isOk ? q.points : 0;
+              finalizeAnswer(q, idx, earned, isOk);
+            });
+          });
+        } else if (q.type === 'multi3') {
+          if (!Array.isArray(state.matchSelections[q.id])) state.matchSelections[q.id] = [];
+          app.querySelectorAll('.opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.idx);
+              const arr = state.matchSelections[q.id];
+              const pos = arr.indexOf(idx);
+              if (pos >= 0) arr.splice(pos, 1);
+              else if (arr.length < 3) arr.push(idx);
+              renderQuestion();
+            });
+          });
+        } else if (q.type === 'match') {
+          app.querySelectorAll('.match-select').forEach(sel => {
+            sel.addEventListener('change', () => {
+              state.matchSelections[q.id][Number(sel.dataset.row)] = sel.value;
+            });
+          });
+        } else if (q.type === 'sequence') {
+          app.querySelectorAll('.icon-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pos = Number(btn.dataset.pos);
+              const dir = Number(btn.dataset.dir);
+              const arr = state.seqOrders[q.id];
+              const target = pos + dir;
+              [arr[pos], arr[target]] = [arr[target], arr[pos]];
+              renderQuestion();
+            });
+          });
+        }
+
+        document.getElementById('checkBtn').addEventListener('click', () => {
+          if (q.type === 'multi3') {
+            const chosen = state.matchSelections[q.id] || [];
+            if (chosen.length !== 3) {
+              alert('Оберіть рівно 3 варіанти відповіді.');
+              return;
+            }
+            const hits = chosen.filter(i => q.correctSet.includes(i)).length;
+            const earned = hits === 3 ? 3 : hits === 2 ? 2 : hits === 1 ? 1 : 0;
+            finalizeAnswer(q, [...chosen], earned, hits === 3);
+          } else if (q.type === 'match') {
+            const chosen = state.matchSelections[q.id] || [];
+            if (chosen.some(v => v === '')) {
+              alert('Заповніть усі рядки відповідності.');
+              return;
+            }
+            let hits = 0;
+            chosen.forEach((v, i) => { if (Number(v) === q.correctMap[i]) hits++; });
+            finalizeAnswer(q, [...chosen], hits, hits === q.points);
+          } else if (q.type === 'sequence') {
+            const order = state.seqOrders[q.id];
+            let hits = 0;
+            order.forEach((id, i) => { if (id === q.correctOrder[i]) hits++; });
+            const earned = hits === 4 ? 3 : hits === 2 ? 2 : hits === 1 ? 1 : 0;
+            finalizeAnswer(q, [...order], earned, hits === 4);
+          }
+        });
+      }
+
+      const prevBtn = document.getElementById('prevBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => { state.index--; renderQuestion(); });
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => { state.index++; renderQuestion(); });
+
+      const finishBtn = document.getElementById('finishBtn');
+      if (finishBtn) finishBtn.addEventListener('click', renderResults);
+    }
+
+    function finalizeAnswer(q, selected, earned, fullSuccess) {
+      state.answers[q.id] = { selected, earned, fullSuccess };
+      state.score += earned;
+      if (fullSuccess) {
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        state.xp += earned * 20 + state.streak * 5;
+      } else {
+        state.streak = 0;
+        state.xp += earned * 10;
+      }
+      renderQuestion();
+    }
+
+    function renderResults() {
+      clearInterval(state.timerId);
+      const maxPts = QUESTIONS.reduce((sum, q) => sum + q.points, 0);
+      const pct = Math.round((state.score / maxPts) * 100);
+      const badges = [];
+      if (pct >= 90) badges.push('🏆 Експерт НМТ (90%+)');
+      if (state.bestStreak >= 5) badges.push(`🔥 Серія ${state.bestStreak} поспіль`);
+      if (state.seconds <= 600) badges.push('⚡ Швидкий темп');
+      if (!badges.length) badges.push('📘 Впевнений старт');
+
+      app.innerHTML = `
+        <span class="q-type">Підсумок гри</span>
+        <div class="result-score">${state.score} / ${maxPts} балів (${pct}%)</div>
+        <p style="color:#cbd5e1;margin:0 0 10px;">
+          Загальний час: <strong>${formatTime(state.seconds)}</strong> • Накопичено: <strong>${state.xp} XP</strong> • ${rankByXp(state.xp)}
+        </p>
+        <div class="badges">${badges.map(b => `<span class="badge">${b}</span>`).join('')}</div>
+        <div class="actions" style="justify-content:flex-start;">
+          <button class="btn btn-gold" id="retryBtn">Пройти ще раз</button>
+        </div>
+        <div class="review-list">
+          ${QUESTIONS.map(q => {
+            const ans = state.answers[q.id];
+            const earned = ans ? ans.earned : 0;
+            const ok = earned === q.points;
+            return `
+              <div class="review-item ${ok ? '' : 'bad'}">
+                <strong>${q.id}. ${q.question}</strong>
+                <div style="color:#94a3b8;margin:4px 0;">Бали: ${earned}/${q.points}</div>
+                <div>${q.explanation}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        state.started = false;
+        renderIntro();
+      });
+    }
+
+    renderIntro();
+  </script>
+</body>
+</html>
